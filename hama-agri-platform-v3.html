@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة كلية الهندسة الزراعية | جامعة حماة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #ebf2ee;
+      --text: #16241d;
+      --muted: #52685d;
+      --primary: #0f6b47;
+      --primary-dark: #0a4c32;
+      --accent: #d4a017;
+      --accent-soft: #fdf5dc;
+      --border: #d7e2dc;
+      --danger: #c0392b;
+      --success: #16803d;
+      --shadow: 0 10px 30px rgba(15, 107, 71, 0.08);
+      --radius: 16px;
+    }
+
+    body.dark {
+      --bg: #0f1713;
+      --surface: #17231d;
+      --surface-alt: #1f2f27;
+      --text: #ebf3ee;
+      --muted: #9eb3a8;
+      --primary: #27a770;
+      --primary-dark: #1d8a5c;
+      --accent: #eab308;
+      --accent-soft: rgba(234, 179, 8, 0.14);
+      --border: #2a3e34;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: fadeUp 0.35s ease forwards; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      box-shadow: 0 4px 12px rgba(15, 107, 71, 0.28);
+    }
+    .brand-text h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.2; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .progress-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 0.45rem 0.8rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-icon:hover { transform: translateY(-1px); background: var(--border); }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #0b5236 0%, #0f6b47 60%, #158056 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 2.5rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,160,23,0.32) 0%, transparent 70%);
+      top: -80px;
+      left: -60px;
+      pointer-events: none;
+    }
+    .hero h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .hero p { opacity: 0.92; max-width: 700px; margin-bottom: 1.25rem; font-size: 0.98rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Semester Tabs */
+    .semester-bar {
+      display: flex;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+    .sem-btn {
+      padding: 0.55rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .sem-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Subjects Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .card-top { display: flex; align-items: center; gap: 0.85rem; }
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 14px;
+      background: var(--surface-alt);
+      display: grid;
+      place-items: center;
+      font-size: 1.6rem;
+      flex-shrink: 0;
+    }
+    .card h3 { font-size: 1.1rem; font-weight: 800; }
+    .card p { font-size: 0.85rem; color: var(--muted); }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border);
+    }
+    .status-ready { color: var(--success); }
+    .status-pending { color: var(--accent); }
+
+    /* Subject View */
+    .hidden { display: none !important; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.45rem 1rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .subject-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 0.3rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.45rem 1.2rem;
+      border-radius: 9px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Inner Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .tab-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--muted);
+    }
+    .empty-state .emoji { font-size: 2.8rem; margin-bottom: 0.5rem; }
+
+    /* Search & Tool Box */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    /* Accordion / Session Cards */
+    .session-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 0.9rem;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .session-head {
+      padding: 0.95rem 1.2rem;
+      background: var(--surface-alt);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+    }
+    .session-body {
+      padding: 1.15rem 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+    .session-body ul { padding-right: 1.25rem; margin-top: 0.5rem; }
+    .session-body li { margin-bottom: 0.35rem; }
+
+    /* Calculator */
+    .calc-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+    .calc-box select {
+      padding: 0.45rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+    }
+    .calc-result {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-right: auto;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.7rem 0.85rem;
+      text-align: right;
+    }
+    th { background: var(--primary); color: #fff; font-weight: 700; }
+    tr:nth-child(even) td { background: var(--surface-alt); }
+
+    /* Slides */
+    .slide-box {
+      background: linear-gradient(135deg, var(--surface-alt), var(--surface));
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 2.2rem 1.75rem;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+    }
+    .slide-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      gap: 1rem;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Quiz & Exam */
+    .quiz-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 0.75rem; }
+    .quiz-opts { display: grid; gap: 0.5rem; }
+    .opt-btn {
+      text-align: right;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover { border-color: var(--primary); }
+    .opt-btn.correct { background: rgba(22, 128, 61, 0.15); border-color: var(--success); color: var(--success); font-weight: 800; }
+    .opt-btn.wrong { background: rgba(192, 57, 43, 0.12); border-color: var(--danger); color: var(--danger); }
+    .explain {
+      margin-top: 0.65rem;
+      font-size: 0.86rem;
+      background: var(--accent-soft);
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Drawing Grid */
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1.1rem;
+    }
+    .draw-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      background: var(--bg);
+    }
+    .draw-card svg {
+      width: 100%;
+      height: 150px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.75rem;
+    }
+    .draw-card h4 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--primary); }
+    .draw-card p { font-size: 0.85rem; color: var(--muted); }
+
+    @media print {
+      .navbar, .back-btn, .mode-switch, .tabs, .no-print { display: none !important; }
+      body { background: #fff; color: #000; }
+      .panel { box-shadow: none; border: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand" onclick="goHome()">
+      <div class="brand-logo">🌿</div>
+      <div class="brand-text">
+        <h1>كلية الهندسة الزراعية — جامعة حماة</h1>
+        <span>منصة السنة الأولى التفاعلية (نظري + عملي)</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <div class="progress-pill">
+        <span>التقدم العام:</span>
+        <span id="overall-progress">0%</span>
+      </div>
+      <button class="btn-icon" id="theme-toggle" onclick="toggleTheme()">🌙 الليلي</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Home View -->
+    <section id="home-view" class="animate-in">
+      <div class="hero">
+        <h2>ادرس بذكاء، وتفوّق في عملي ونظري السنة الأولى</h2>
+        <p>منصة جامعية متكاملة ومقسمة إلى قسمين (نظري + عملي) لكل مادة، مع شرح منظم، جداول مقارنة، سلايدات تفاعلية، دليل رسم مخبري مبسط، كويزات، وامتحان محاكي بمؤقت.</p>
+        <div class="hero-badges">
+          <span class="badge">6 مواد للفصل الأول</span>
+          <span class="badge">علم النبات العملي (الجلسات 1–9 جاهزة)</span>
+          <span class="badge">حفظ تلقائي للتقدم</span>
+          <span class="badge">دعم الوضع الليلي</span>
+        </div>
+      </div>
+
+      <div class="semester-bar">
+        <button class="sem-btn active" onclick="switchSemester(1, this)">الفصل الأول (الحالي)</button>
+        <button class="sem-btn" onclick="switchSemester(2, this)">الفصل الثاني (قريباً)</button>
+      </div>
+
+      <div id="subjects-grid" class="grid"></div>
+      <div id="semester2-empty" class="panel empty-state hidden">
+        <div class="emoji">🚀</div>
+        <h3>مواد الفصل الثاني قريباً</h3>
+        <p>تم تجهيز البنية البرمجية لإضافة مواد الفصل الثاني مباشرة فور انتهاء الفصل الأول.</p>
+      </div>
+    </section>
+
+    <!-- Subject View -->
+    <section id="subject-view" class="hidden animate-in">
+      <button class="back-btn" onclick="goHome()">← العودة للمواد</button>
+      <div class="subject-header">
+        <div>
+          <h2 id="subj-title">اسم المادة</h2>
+          <p id="subj-desc" style="color:var(--muted); font-size:0.9rem;"></p>
+        </div>
+        <div class="mode-switch">
+          <button class="mode-btn active" id="mode-practical" onclick="switchMode('practical')">القسم العملي</button>
+          <button class="mode-btn" id="mode-theory" onclick="switchMode('theory')">القسم النظري</button>
+        </div>
+      </div>
+
+      <div class="tabs" id="inner-tabs"></div>
+      <div id="tab-content" class="panel"></div>
+    </section>
+  </main>
+
+  <script>
+    const PLATFORM_DATA = {
+      botany: {
+        name: "علم النبات",
+        icon: "🌱",
+        desc: "تشريح النبات، الخلية، النسج، الأعضاء النباتية، والانقسام الخلوي.",
+        practicalReady: true,
+        theoryReady: false,
+        practical: {
+          sessions: [
+            {
+              title: "الجلسة الأولى: المجهر الضوئي وتحقيق الشريحة الرطبة",
+              summary: "أجزاء المجهر، قواعد الاستخدام والعناية، حساب قوة التكبير، وتحضير شريحة الشعرة وبشرة السوسن والبصل.",
+              points: [
+                "العدسة العينية (عادة ×10) والأنبوبة التي تحملها.",
+                "العدسات الشيئية (×20، ×40، ×60) والعدسة الغاطسة/الزيتية (×100 مع زيت الأرز).",
+                "المنضدة والضاغط لتثبيت الشريحة، المكثف لتجميع الضوء، والحجاب الحدقي لتنظيم كميته.",
+                "الضابط الكبير يُستعمل مع العدسات الصغرى والوسطى فقط، والضابط الصغير مع الكبرى والزيتية لتجنب كسر العدسة.",
+                "قوة التكبير الكلية = قوة العدسة العينية × قوة العدسة الشيئية (مثال: 10 × 40 = 400×).",
+                "تحضير شريحة رطبة بإنزال الساترة بزاوية 45 درجة لمنع حبس فقاعات الهواء.",
+                "في بشرة ورقة السوسن توجد خلايا حارسة (ثغور)، بينما تغيب في بشرة ورقة البصل الحرشفية."
+              ]
+            },
+            {
+              title: "الجلسة الثانية: الصانعات (Plastes)",
+              summary: "الصانعات البيضاء والخضراء واللونية وأمثلتها المخبرية.",
+              points: [
+                "الصانعات البيضاء (Leucoplastes): تتمركز حول النواة في بشرة ورقة المكحلة السفلية (Zebrina pendula) وتختزن النشا أو الزيت أو البروتين.",
+                "الصانعات الخضراء (Chloroplastes): في طحلب الفوناريا (أشباه أوراق بسماكة خلية واحدة)، وفي أشنة السبيروجيرا (صانع ضخم لولبي)، وفي أشنة الزيغنيما (صانعان نجميان يحصران النواة).",
+                "الصانعات اللونية (Chromoplastes): مسؤولة عن الألوان غير الخضراء مثل الليكوبين الإبري الأحمر في البندورة، الكروية في الفليفلة الحمراء، والكاروتين البرتقالي في جذر الجزر."
+              ]
+            },
+            {
+              title: "الجلسة الثالثة: المكتنفات الخلوية غير الحية",
+              summary: "التمييز الكيميائي بين البلورات وحبيبات النشا والألورون.",
+              points: [
+                "بلورات كربونات الكالسيوم (CaCO3) تذوب في حمض كلور الماء (HCl)، بينما أوكزالات الكالسيوم لا تذوب فيه.",
+                "أنواع البلورات: عصوية موشورية (البصل)، إبرية حزمية (ساق المكحلة)، نجمية (اللبلاب/التين/الختمية)، مفردة هندسية (البيغونيا)، عنقودية معنقة (تين المطاط).",
+                "حبيبات النشا (في درنة البطاطا): بسيطة وحيدة السرة، نصف مركبة، أو مركبة عديدة السرات، وتُكشف بمحلول اليود.",
+                "حبيبات الألورون (سويداء بذرة الخروع): تتكون من مادة أساسية بروتينية مع جسم بلوري مضلع وجسم كروي صغير."
+              ]
+            },
+            {
+              title: "الجلسة الرابعة: النسج النباتية",
+              summary: "النسج المولدة، الدائمة البسيطة، والمعقدة الناقلة (الخشب واللحاء).",
+              points: [
+                "الأنسجة المولدة (الميرستيمية): خلايا صغيرة، جدر رقيقة، فجوات صغيرة، نواة كبيرة. تقسم إلى قمية (زيادة الطول)، بينية (نمو الحشائش بعد القص)، وجانبية (الكامبيوم الوعائي والفليني).",
+                "النسج الواقية: البشرة الأولية (مع القشيرة والثغور) والبشرة الثانوية (الفلين).",
+                "النسج البرانشيمية: مستديرة، مضلعة، هوائية، نجمية، تخزينية، أو كلورنشيمية (تمثيل ضوئي).",
+                "النسج الكولانشيمية (داعمة حية بالسليلوز): داري (الفصيلة الخيمية)، زاوي (القرعية)، ومماسي/طبقي (عباد الشمس).",
+                "النسج الاسكليرنشيمية (داعمة ميتة متخشبة باللجنين).",
+                "الخشب (لنقل الماء والأملاح): أوعية، قصيبات، ألياف، وبرنشيم. اللحاء (لنقل الغذاء/السكريات): أنابيب غربالية، خلايا مرافقة، ألياف، وخلايا حجرية."
+              ]
+            },
+            {
+              title: "الجلسة الخامسة: الجذر (تشريح وتحورات)",
+              summary: "وظائف الجذر وتصنيفه والمقارنة بين أحادي وثنائي الفلقة.",
+              points: [
+                "التصنيف حسب المجاميع: ليفي عرضي (القمح، الذرة)، وتدي سائد (الشوندر، الجزر، اللفت)، ومختلط (الفريز الحراجي).",
+                "أهم التحورات: ادخارية لحمية (جزر، فجل)، ادخارية درنية (بطاطا حلوة)، شادة (الأبصال)، داعمة (ذرة)، تنفسية (ابن سينا)، متسلقة (لبلاب)، وممصية (حامول، هالوك).",
+                "المقطع الطولي: القلنسوة، المركز الهامد، الاستطالة، الأوبار الماصة، المنطقة الفلينية.",
+                "شريط كاسبار في البشرة الداخلية: بشكل حرف U مع خلايا عبور في أحاديات الفلقة، ومماسي في ثنائيات الفلقة."
+              ]
+            },
+            {
+              title: "الجلسة السادسة: الساق (المظهر الخارجي والتشريح)",
+              summary: "البراعم وتحورات الساق والفروق بين أحاديات وثنائيات الفلقة.",
+              points: [
+                "البراعم: صيفية خضراء غير محكمة الإغلاق، وشتوية محاطة بحراشف وصموغ/راتنجات.",
+                "تحورات الساق: متسلقة بالمحاليق (عنب)، ملتفة (عليق)، زاحفة (خيار وقرع)، جارية (فريز)، درنية خازنة (بطاطا)، وخازنة (قصب السكر).",
+                "بنية الساق: مجوفة (برسيم) أو مصمتة (قطن، ملوخية).",
+                "في ساق معراة البذور (الصنوبر): الخشب متجانس بأوعية ناقصة وقنوات راتنجية واضحة، بينما في مغطاة البذور خشب غير متجانس (أوعية تامة وناقصة)."
+              ]
+            },
+            {
+              title: "الجلسة السابعة: الورقة (الشكل والتشريح)",
+              summary: "ترتيب الأوراق، أشكال النصل، وتشريح الورقة العادية والشاذة.",
+              points: [
+                "أجزاء الورقة: العنق، النصل، والعروق. وترتيبها على الساق: متبادلة، متقابلة، أو سوارية.",
+                "ورقة أحادية الفلقة: نسيج متوسط غير متمايز، حزم وعائية محاطة بغمد، الخشب بشكل حرف Y مقلوب.",
+                "ورقة ثنائية الفلقة عادية: نسيج متوسط متمايز (عمادي + إسفنجي)، حزمة مفتوحة، الخلايا الحارسة غالباً في البشرة السفلية.",
+                "ورقة الدفلة (ثنائية فلقة شاذة): بشرة علوية من 2–3 صفوف، نسيج عمادي مزدوج، وثغور غائرة محاطة بأهداب لتقليل النتح.",
+                "ورقة الصنوبر (معراة البذور): قشيرة سميكة، ثغور غائرة، قنوات راتنجية واضحة، ونسيج تحويلي يحيط بالحزم."
+              ]
+            },
+            {
+              title: "الجلسة الثامنة: الزهرة والثمار والبذور",
+              summary: "أغلفة الثمرة، تصنيف الثمار، مكونات البذرة، وطرق انتشارها.",
+              points: [
+                "أغلفة الثمرة: خارجي (Exocarp)، متوسط (Mesocarp)، وداخلي (Endocarp).",
+                "ثمار حقيقية (من المبيض فقط كالخوخ والمشمش) وكاذبة (يشارك التخت أو غيره كالتفاح والإجاص).",
+                "التصنيف: متجمعة (فريز، توت العليق)، مركبة (تين، أناناس، رمان)، بسيطة طرية (عنبة، حسلة، تفاحية)، وبسيطة جافة متفتحة/غير متفتحة (فقيرة، سبسلاء، برة، بندقة، مجنحة، منشقة).",
+                "مكونات البذرة: غلاف البذرة والجنين (فلقة/فلقتان، سويقة فوق/تحت فلقية، ريشة، جذير).",
+                "طرق انتشار البذور: الهواء، الماء، الحيوان، الإنسان."
+              ]
+            },
+            {
+              title: "الجلسة التاسعة: انقسام الخلية",
+              summary: "الأنواع الثلاثة للانقسام وأطوار الانقسام غير المباشر (الميتوزي).",
+              points: [
+                "الانقسام المباشر (Amitosis / الانشطار الثنائي): في البكتريا والخمائر.",
+                "الانقسام الاختزالي (Meiosis): الأول تنفصل الكروموسومات دون السنترومير، الثاني تنفصل الكروماتيدات مع انقسام السنترومير.",
+                "الانقسام غير المباشر (Mitosis) يمر بـ 5 أطوار: البيني (G1 تكوين البروتين وRNA، S مضاعفة DNA، G2 الترتيب للانقسام)، التمهيدي (تلاشي الغشاء النووي وتكون المغزل)، الاستوائي (الاصطفاف على خط الاستواء)، الانفصالي (هجرة الكروماتيدات للقطبين)، النهائي (ظهور الغشاء النووي وتكوّن الصفيحة الخلوية)."
+              ]
+            }
+          ],
+          slides: [
+            { title: "قوة التكبير الكلية للمجهر", body: "العدسة العينية (×10) × العدسة الشيئية (×20 أو ×40 أو ×60 أو ×100). تذكّر: الضابط الكبير للصغرى والوسطى فقط!" },
+            { title: "الكشف عن البلورات", body: "كربونات الكالسيوم (CaCO3) تذوب في HCl — أوكزالات الكالسيوم لا تذوب في HCl." },
+            { title: "أشكال الصانعات الخضراء", body: "سبيروجيرا: لولبية ضخمة | زيغنيما: نجميتان تحصران النواة | فوناريا: قرصية عديدة." },
+            { title: "جذر أحادي vs ثنائي الفلقة", body: "أحادي: مخ واضح + حزم كثيرة + شريط كاسبار (U) | ثنائي: مخ مختزل + كامبيوم + نمو ثانوي." },
+            { title: "ورقة الدفلة (الشاذة)", body: "ثغور غائرة محاطة بأهداب لتقليل النتح + نسيج عمادي في الجهتين العليا والسفلى." },
+            { title: "أطوار الانقسام غير المباشر", body: "بيني (G1, S, G2) ← تمهيدي ← استوائي ← انفصالي ← نهائي (صفيحة خلوية)." }
+          ],
+          drawings: [
+            {
+              title: "الثغر والخليتان الحارستان",
+              desc: "ارسم حبتي فاصولياء متقابلتين تحصران الفتحة، أضف النواة والبلاستيدات ثم خطوط التثخن الشعاعية.",
+              svg: `<svg viewBox="0 0 220 130"><ellipse cx="85" cy="65" rx="28" ry="44" fill="#d7f3e3" stroke="#0f6b47" stroke-width="3"/><ellipse cx="135" cy="65" rx="28" ry="44" fill="#d7f3e3" stroke="#0f6b47" stroke-width="3"/><ellipse cx="110" cy="65" rx="10" ry="26" fill="#fff" stroke="#0f6b47" stroke-width="2"/><circle cx="80" cy="55" r="5" fill="#0f6b47"/><circle cx="140" cy="75" r="5" fill="#0f6b47"/><text x="15" y="20" font-size="11" fill="#16241d">خليتان حارستان</text><text x="95" y="122" font-size="11" fill="#0f6b47">فتحة الثغر</text></svg>`
+            },
+            {
+              title: "الحزمة الوعائية المفتوحة",
+              desc: "في ذوات الفلقتين: ارسم اللحاء للأعلى/الخارج، خطاً مستقيماً للكامبيوم، والخشب للداخل.",
+              svg: `<svg viewBox="0 0 220 130"><ellipse cx="110" cy="65" rx="52" ry="48" fill="#f9fafb" stroke="#0f6b47" stroke-width="2.5"/><path d="M62 65 A48 48 0 0 1 158 65 Z" fill="#fde68a" opacity="0.7"/><line x1="60" y1="65" x2="160" y2="65" stroke="#c0392b" stroke-width="4"/><circle cx="95" cy="85" r="8" fill="#93c5fd" stroke="#1e3a8a"/><circle cx="125" cy="85" r="8" fill="#93c5fd" stroke="#1e3a8a"/><circle cx="110" cy="98" r="6" fill="#93c5fd" stroke="#1e3a8a"/><text x="94" y="42" font-size="12" fill="#92400e">لحاء</text><text x="166" y="69" font-size="10" fill="#c0392b">كامبيوم</text><text x="94" y="124" font-size="12" fill="#1e3a8a">خشب</text></svg>`
+            },
+            {
+              title: "البلورات المخبرية",
+              desc: "ضع الخلية البرانشيمية بإطار خفيف، ثم أضف البلورة النجمية أو الموشورية أو الإبرية بوضوح.",
+              svg: `<svg viewBox="0 0 220 130"><rect x="18" y="20" width="80" height="80" rx="12" fill="#f0fdf4" stroke="#0f6b47" stroke-width="2"/><polygon points="58,34 65,52 84,54 69,66 74,84 58,74 42,84 47,66 32,54 51,52" fill="#d4a017" stroke="#92400e"/><rect x="122" y="20" width="80" height="80" rx="12" fill="#f0fdf4" stroke="#0f6b47" stroke-width="2"/><line x1="142" y1="35" x2="182" y2="85" stroke="#0f6b47" stroke-width="2.5"/><line x1="152" y1="32" x2="174" y2="88" stroke="#0f6b47" stroke-width="2.5"/><line x1="136" y1="48" x2="188" y2="75" stroke="#0f6b47" stroke-width="2.5"/><text x="42" y="118" font-size="11" fill="#16241d">نجمية</text><text x="142" y="118" font-size="11" fill="#16241d">إبرية حزمية</text></svg>`
+            },
+            {
+              title: "أطوار الانقسام غير المباشر",
+              desc: "ارسم دائرة لكل طور وركّز على موضع الكروموسومات: استواء ← قطبين ← خليتين.",
+              svg: `<svg viewBox="0 0 220 130"><circle cx="42" cy="60" r="28" fill="#ebf2ee" stroke="#0f6b47" stroke-width="2"/><line x1="25" y1="60" x2="59" y2="60" stroke="#c0392b" stroke-width="4" stroke-dasharray="6,3"/><circle cx="110" cy="60" r="28" fill="#ebf2ee" stroke="#0f6b47" stroke-width="2"/><path d="M98 44 L106 50 L98 56" fill="none" stroke="#c0392b" stroke-width="2.5"/><path d="M122 44 L114 50 L122 56" fill="none" stroke="#c0392b" stroke-width="2.5"/><path d="M98 68 L106 74 L98 80" fill="none" stroke="#c0392b" stroke-width="2.5"/><path d="M122 68 L114 74 L122 80" fill="none" stroke="#c0392b" stroke-width="2.5"/><circle cx="178" cy="48" r="18" fill="#ebf2ee" stroke="#0f6b47" stroke-width="2"/><circle cx="178" cy="80" r="18" fill="#ebf2ee" stroke="#0f6b47" stroke-width="2"/><text x="20" y="110" font-size="10" fill="#16241d">استوائي</text><text x="90" y="110" font-size="10" fill="#16241d">انفصالي</text><text x="163" y="110" font-size="10" fill="#16241d">نهائي</text></svg>`
+            }
+          ],
+          quizzes: [
+            {
+              q: "أي كاشف يُستخدم للتمييز بين بلورات كربونات الكالسيوم وأوكزالات الكالسيوم؟",
+              opts: ["محلول اليود", "حمض كلور الماء (HCl)", "زيت الأرز", "الغليسرين"],
+              ans: 1,
+              exp: "كربونات الكالسيوم (CaCO3) تذوب في حمض كلور الماء بينما أوكزالات الكالسيوم لا تذوب فيه."
+            },
+            {
+              q: "لماذا يُمنع استخدام الضابط الكبير مع العدسة الشيئية الكبرى أو الزيتية؟",
+              opts: ["لأنه يقلل الإضاءة", "لتجنب كسر العدسات أو الشريحة", "لأنه يغير لون العينة", "لأنه يثبّت الساترة"],
+              ans: 1,
+              exp: "الضابط الكبير يغيّر المسافة بسرعة كبيرة مما يعرّض العدسة العالية التكبير أو الشريحة للكسر."
+            },
+            {
+              q: "كيف يكون شكل الصانعات الخضراء في أشنة الزيغنيما؟",
+              opts: ["لولبي ضخم", "صانعان نجميان يحصران النواة", "حلقية متعددة", "إبرية حمراء"],
+              ans: 1,
+              exp: "تتميز الزيغنيما بوجود صانعين نجميين في كل خلية يحصران النواة بينهما."
+            },
+            {
+              q: "ما نوع الثمرة في التفاح والإجاص؟",
+              opts: ["ثمرة حقيقية حسلة", "ثمرة مركبة", "ثمرة كاذبة بسيطة طرية تفاحية", "ثمرة جافة متفتحة"],
+              ans: 2,
+              exp: "تُعد من الثمار الكاذبة لأن الجزء اللحمي فيها ينشأ من أجزاء زهرية أخرى غير المبيض."
+            },
+            {
+              q: "في أي طور من أطوار الانقسام غير المباشر تتكوّن الصفيحة الخلوية؟",
+              opts: ["الطور البيني", "الطور التمهيدي", "الطور الاستوائي", "الطور النهائي"],
+              ans: 3,
+              exp: "في الطور النهائي ينقسم السيتوبلازم بتكوين الصفيحة الخلوية من المركز نحو الجدار."
+            }
+          ],
+          exam: [
+            {
+              q: "إذا كانت قوة تكبير العدسة العينية ×10 والعدسة الشيئية ×40، فما هي قوة التكبير الكلية؟",
+              opts: ["50×", "400×", "40×", "100×"],
+              ans: 1
+            },
+            {
+              q: "في أي نبات تُوجد البلورات العنقودية المعنقة من كربونات الكالسيوم؟",
+              opts: ["تين المطاط", "البصل", "البيغونيا", "البطاطا"],
+              ans: 0
+            },
+            {
+              q: "أين تتوضع الحزم الوعائية في ساق نبات ثنائي الفلقة (مثل عباد الشمس)؟",
+              opts: ["مبعثرة عشوائياً", "منتظمة في حلقة حول المركز", "في البشرة فقط", "غير موجودة"],
+              ans: 1
+            },
+            {
+              q: "ما الذي يميّز الثغور في ورقة الدفلة (ثنائية الفلقة الشاذة)؟",
+              opts: ["غيابها تماماً", "وجودها على السطح العلوي فقط", "كونها غائرة ومحاطة بأهداب لتقليل النتح", "امتلاؤها بالبلورات"],
+              ans: 2
+            },
+            {
+              q: "في أي فترة من الطور البيني تتم مضاعفة الـ DNA؟",
+              opts: ["الفترة الفاصلة الأولى (G1)", "فترة التكوين (S)", "الفترة الفاصلة الثانية (G2)", "الطور النهائي"],
+              ans: 1
+            }
+          ]
+        }
+      },
+      analytical_chemistry: { name: "الكيمياء التحليلية", icon: "🧪", desc: "المعايرات، المحاليل، الاتزان الكيميائي، والتحليل الكمي والنوعي.", practicalReady: false, theoryReady: false },
+      english: { name: "اللغة الإنكليزية", icon: "📚", desc: "المصطلحات العلمية الزراعية، القواعد، وفهم النصوص الأكاديمية.", practicalReady: false, theoryReady: false },
+      math_stats: { name: "رياضيات وإحصاء", icon: "📐", desc: "التفاضل والتكامل، المصفوفات، ومبادئ الإحصاء الحيوي والزراعي.", practicalReady: false, theoryReady: false },
+      it: { name: "تقانة المعلومات", icon: "💻", desc: "أساسيات الحاسوب، التطبيقات المكتبية، والمهارات الرقمية.", practicalReady: false, theoryReady: false },
+      physics: { name: "الفيزياء", icon: "⚡", desc: "الميكانيك، الموائع، الحرارة، والظواهر الفيزيائية الزراعية.", practicalReady: false, theoryReady: false }
+    };
+
+    let currentSubjectKey = null;
+    let currentMode = "practical";
+    let currentTab = "explain";
+    let slideIndex = 0;
+    let examTimer = null;
+    let examSeconds = 300;
+
+    function getState() {
+      return JSON.parse(localStorage.getItem("hama_agri_state") || '{"completed":[],"examScores":{}}');
+    }
+    function saveState(st) {
+      localStorage.setItem("hama_agri_state", JSON.stringify(st));
+      updateProgressUI();
+    }
+    function updateProgressUI() {
+      const st = getState();
+      const totalItems = 12;
+      const done = Math.min(totalItems, st.completed.length);
+      document.getElementById("overall-progress").textContent = Math.round((done / totalItems) * 100) + "%";
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("hama_theme", isDark ? "dark" : "light");
+      document.getElementById("theme-toggle").textContent = isDark ? "☀️ النهاري" : "🌙 الليلي";
+    }
+
+    function initTheme() {
+      if (localStorage.getItem("hama_theme") === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("theme-toggle").textContent = "☀️ النهاري";
+      }
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("subjects-grid");
+      grid.innerHTML = "";
+      Object.entries(PLATFORM_DATA).forEach(([key, subj]) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.onclick = () => openSubject(key);
+        const statusText = subj.practicalReady
+          ? `<span class="status-ready">● العملي جاهز (9 جلسات)</span>`
+          : `<span class="status-pending">○ بانتظار الملفات</span>`;
+        card.innerHTML = `
+          <div class="card-top">
+            <div class="card-icon">${subj.icon}</div>
+            <div>
+              <h3>${subj.name}</h3>
+              <p>${subj.desc}</p>
+            </div>
+          </div>
+          <div class="card-meta">
+            <span>نظري + عملي</span>
+            ${statusText}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function switchSemester(num, btn) {
+      document.querySelectorAll(".sem-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("subjects-grid").classList.toggle("hidden", num !== 1);
+      document.getElementById("semester2-empty").classList.toggle("hidden", num === 1);
+    }
+
+    function goHome() {
+      if (examTimer) clearInterval(examTimer);
+      document.getElementById("subject-view").classList.add("hidden");
+      document.getElementById("home-view").classList.remove("hidden");
+    }
+
+    function openSubject(key) {
+      currentSubjectKey = key;
+      currentMode = PLATFORM_DATA[key].practicalReady ? "practical" : "theory";
+      currentTab = "explain";
+      slideIndex = 0;
+      const subj = PLATFORM_DATA[key];
+      document.getElementById("subj-title").textContent = `${subj.icon} ${subj.name}`;
+      document.getElementById("subj-desc").textContent = subj.desc;
+      document.getElementById("home-view").classList.add("hidden");
+      document.getElementById("subject-view").classList.remove("hidden");
+      updateModeButtons();
+      renderInnerTabs();
+      renderTabContent();
+    }
+
+    function switchMode(mode) {
+      if (examTimer) clearInterval(examTimer);
+      currentMode = mode;
+      currentTab = "explain";
+      updateModeButtons();
+      renderInnerTabs();
+      renderTabContent();
+    }
+
+    function updateModeButtons() {
+      document.getElementById("mode-practical").classList.toggle("active", currentMode === "practical");
+      document.getElementById("mode-theory").classList.toggle("active", currentMode === "theory");
+    }
+
+    function renderInnerTabs() {
+      const tabs = [
+        { id: "explain", label: "📖 الشرح" },
+        { id: "summary", label: "📝 التلخيص" },
+        { id: "slides", label: "🎞️ السلايدات" },
+      ];
+      if (currentMode === "practical") tabs.push({ id: "drawing", label: "✏️ دليل الرسم" });
+      tabs.push({ id: "quiz", label: "❓ الكويزات" });
+      tabs.push({ id: "exam", label: "⏱️ الامتحان" });
+
+      const wrap = document.getElementById("inner-tabs");
+      wrap.innerHTML = tabs.map(t => `
+        <button class="tab-btn ${currentTab === t.id ? "active" : ""}" onclick="selectTab('${t.id}')">${t.label}</button>
+      `).join("");
+    }
+
+    function selectTab(id) {
+      if (examTimer) clearInterval(examTimer);
+      currentTab = id;
+      renderInnerTabs();
+      renderTabContent();
+    }
+
+    function renderTabContent() {
+      const box = document.getElementById("tab-content");
+      const subj = PLATFORM_DATA[currentSubjectKey];
+      const hasContent = currentMode === "practical" ? subj.practicalReady : subj.theoryReady;
+
+      if (!hasContent) {
+        box.innerHTML = `
+          <div class="empty-state">
+            <div class="emoji">📂</div>
+            <h3>قسم ${currentMode === "practical" ? "العملي" : "النظري"} جاهز لاستقبال الملفات</h3>
+            <p>لم يتم رفع محاضرات هذا القسم لمادة <strong>${subj.name}</strong> بعد. بمجرد إضافة البيانات في <code>PLATFORM_DATA</code> ستظهر هنا مباشرة.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const data = subj.practical;
+
+      if (currentTab === "explain") {
+        box.innerHTML = `
+          <div class="calc-box">
+            <strong>🔬 حاسبة قوة التكبير الكلية للمجهر:</strong>
+            <label>العينية:
+              <select id="ocular-sel" onchange="calcMag()">
+                <option value="10" selected>×10</option>
+                <option value="15">×15</option>
+              </select>
+            </label>
+            <label>الشيئية:
+              <select id="obj-sel" onchange="calcMag()">
+                <option value="20">×20</option>
+                <option value="40" selected>×40</option>
+                <option value="60">×60</option>
+                <option value="100">×100 (زيتية)</option>
+              </select>
+            </label>
+            <span class="calc-result" id="mag-res">التكبير الكلي: 400×</span>
+          </div>
+          <div class="toolbar">
+            <input class="search-input" type="text" placeholder="ابحث داخل الجلسات العملية (مثل: الدفلة، كاسبار، المجهر)..." oninput="filterSessions(this.value)" />
+            <button class="btn-primary no-print" onclick="markCompleted('${currentSubjectKey}_practical')">✓ تحديد العملي كمكتمل</button>
+          </div>
+          <div id="sessions-list">
+            ${data.sessions.map((s, idx) => `
+              <div class="session-card" data-search="${(s.title + ' ' + s.summary + ' ' + s.points.join(' ')).toLowerCase()}">
+                <div class="session-head" onclick="this.nextElementSibling.classList.toggle('hidden')">
+                  <span>${s.title}</span>
+                  <span>▼</span>
+                </div>
+                <div class="session-body ${idx === 0 ? '' : 'hidden'}">
+                  <p style="color:var(--muted); margin-bottom:0.5rem;">${s.summary}</p>
+                  <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (currentTab === "summary") {
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3>المقارنة الذهبية السريعة (أحاديات vs ثنائيات الفلقة)</h3>
+            <button class="btn-primary no-print" onclick="window.print()">🖨️ طباعة التلخيص</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>العضو / الصفة</th><th>أحاديات الفلقة</th><th>ثنائيات الفلقة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>الجذر</strong></td><td>حزم كثيرة، أوعية قليلة، مخ واضح، تغلظ كاسبار (U) مع خلايا عبور</td><td>حزم قليلة، أوعية كثيرة، مخ مختزل، كامبيوم ونمو ثانوي</td></tr>
+                <tr><td><strong>الساق</strong></td><td>حزم مبعثرة مغلقة بغمد، لا يوجد كامبيوم أو مخ واضح</td><td>حزم منتظمة في حلقة ومفتوحة، وجود كامبيوم ونخاع</td></tr>
+                <tr><td><strong>الورقة</strong></td><td>نسيج متوسط غير متمايز، خشب بشكل حرف Y مقلوب</td><td>نسيج متوسط متمايز (عمادي + إسفنجي)، ثغور غالباً بالسفلية</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 style="margin-top:1.5rem; margin-bottom:0.6rem;">الكواشف المخبرية المهمة</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>الكاشف / المادة</th><th>الاستخدام</th><th>النتيجة</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>حمض كلور الماء (HCl)</td><td>التمييز بين البلورات</td><td>تذوب كربونات الكالسيوم ولا تذوب أوكزالات الكالسيوم</td></tr>
+                <tr><td>محلول اليود</td><td>الكشف عن النشا والألورون</td><td>توضيح حبيبات النشا (بطاطا) والألورون (خروع)</td></tr>
+                <tr><td>زيت الأرز</td><td>مع العدسة الزيتية ×100</td><td>وسط تحميل خاص لوضوح الرؤية عند التكبير العالي</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else if (currentTab === "slides") {
+        renderSlide();
+      } else if (currentTab === "drawing") {
+        box.innerHTML = `
+          <h3 style="margin-bottom:1rem;">دليل الرسم المخبري المبسط (خطوة بخطوة)</h3>
+          <div class="draw-grid">
+            ${data.drawings.map(d => `
+              <div class="draw-card">
+                ${d.svg}
+                <h4>${d.title}</h4>
+                <p>${d.desc}</p>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (currentTab === "quiz") {
+        box.innerHTML = `
+          <h3 style="margin-bottom:1rem;">كويز تفاعلي سريع (تصحيح فوري مع التفسير)</h3>
+          ${data.quizzes.map((q, qi) => `
+            <div class="quiz-item">
+              <div class="quiz-q">${qi + 1}. ${q.q}</div>
+              <div class="quiz-opts">
+                ${q.opts.map((opt, oi) => `
+                  <button class="opt-btn" onclick="checkQuiz(this, ${qi}, ${oi})">${opt}</button>
+                `).join("")}
+              </div>
+              <div id="exp-${qi}" class="explain hidden">${q.exp}</div>
+            </div>
+          `).join("")}
+        `;
+      } else if (currentTab === "exam") {
+        examSeconds = 300;
+        box.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h3>امتحان عملي محاكي (5 أسئلة)</h3>
+            <strong id="exam-timer" style="color:var(--primary); font-size:1.1rem;">05:00</strong>
+          </div>
+          <form id="exam-form">
+            ${data.exam.map((q, qi) => `
+              <div class="quiz-item">
+                <div class="quiz-q">${qi + 1}. ${q.q}</div>
+                <div class="quiz-opts">
+                  ${q.opts.map((opt, oi) => `
+                    <label style="display:flex; gap:0.5rem; align-items:center; cursor:pointer; padding:0.35rem 0;">
+                      <input type="radio" name="eq${qi}" value="${oi}" />
+                      <span>${opt}</span>
+                    </label>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+            <button type="button" class="btn-primary" onclick="submitExam()">إنهاء وحساب الدرجة</button>
+          </form>
+          <div id="exam-result" style="margin-top:1rem; font-weight:800;"></div>
+        `;
+        examTimer = setInterval(() => {
+          examSeconds--;
+          const m = String(Math.floor(examSeconds / 60)).padStart(2, "0");
+          const s = String(examSeconds % 60).padStart(2, "0");
+          const el = document.getElementById("exam-timer");
+          if (el) el.textContent = `${m}:${s}`;
+          if (examSeconds <= 0) {
+            clearInterval(examTimer);
+            submitExam();
+          }
+        }, 1000);
+      }
+    }
+
+    function calcMag() {
+      const oc = Number(document.getElementById("ocular-sel").value);
+      const ob = Number(document.getElementById("obj-sel").value);
+      document.getElementById("mag-res").textContent = `التكبير الكلي: ${oc * ob}×`;
+    }
+
+    function filterSessions(val) {
+      const q = val.trim().toLowerCase();
+      document.querySelectorAll(".session-card").forEach(c => {
+        c.classList.toggle("hidden", !c.dataset.search.includes(q));
+      });
+    }
+
+    function renderSlide() {
+      const slides = PLATFORM_DATA[currentSubjectKey].practical.slides;
+      const s = slides[slideIndex];
+      document.getElementById("tab-content").innerHTML = `
+        <div class="slide-box">
+          <span style="font-size:0.85rem; color:var(--primary); font-weight:800;">سلايد ${slideIndex + 1} من ${slides.length}</span>
+          <h2>${s.title}</h2>
+          <p style="font-size:1.08rem; max-width:650px;">${s.body}</p>
+        </div>
+        <div class="slide-controls">
+          <button class="btn-outline" onclick="moveSlide(-1)">→ السابق</button>
+          <button class="btn-primary" onclick="moveSlide(1)">التالي ←</button>
+        </div>
+      `;
+    }
+
+    function moveSlide(delta) {
+      const slides = PLATFORM_DATA[currentSubjectKey].practical.slides;
+      slideIndex = (slideIndex + delta + slides.length) % slides.length;
+      renderSlide();
+    }
+
+    function checkQuiz(btn, qi, oi) {
+      const q = PLATFORM_DATA[currentSubjectKey].practical.quizzes[qi];
+      const siblings = btn.parentElement.querySelectorAll(".opt-btn");
+      siblings.forEach(b => b.disabled = true);
+      if (oi === q.ans) {
+        btn.classList.add("correct");
+      } else {
+        btn.classList.add("wrong");
+        siblings[q.ans].classList.add("correct");
+      }
+      document.getElementById(`exp-${qi}`).classList.remove("hidden");
+    }
+
+    function submitExam() {
+      if (examTimer) clearInterval(examTimer);
+      const exam = PLATFORM_DATA[currentSubjectKey].practical.exam;
+      let score = 0;
+      exam.forEach((q, qi) => {
+        const picked = document.querySelector(`input[name="eq${qi}"]:checked`);
+        if (picked && Number(picked.value) === q.ans) score++;
+      });
+      const st = getState();
+      st.examScores[`${currentSubjectKey}_practical`] = `${score}/${exam.length}`;
+      if (!st.completed.includes(`${currentSubjectKey}_practical`)) {
+        st.completed.push(`${currentSubjectKey}_practical`);
+      }
+      saveState(st);
+      document.getElementById("exam-result").textContent = `نتيجتك: ${score} من ${exam.length} — تم حفظ التقدم تلقائياً!`;
+    }
+
+    function markCompleted(id) {
+      const st = getState();
+      if (!st.completed.includes(id)) {
+        st.completed.push(id);
+        saveState(st);
+      }
+      alert("تم تسجيل القسم كمكتمل وحفظ تقدمك!");
+    }
+
+    initTheme();
+    updateProgressUI();
+    renderHome();
+  </script>
+</body>
+</html>
