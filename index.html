@@ -658,6 +658,139 @@
     .draw-card h4 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--primary); }
     .draw-card p { font-size: 0.85rem; color: var(--muted); }
 
+    /* ===== Decorative bugs layer ===== */
+    #bug-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .bug {
+      position: absolute;
+      line-height: 1;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.18));
+      will-change: transform;
+      animation-duration: var(--dur, 25s);
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      animation-delay: var(--delay, 0s);
+      user-select: none;
+    }
+    .bug__icon {
+      display: inline-block;
+      animation: bug-wiggle 0.5s ease-in-out infinite alternate;
+    }
+    @keyframes bug-wiggle {
+      from { transform: rotate(-8deg); }
+      to { transform: rotate(8deg); }
+    }
+    @keyframes bug-cross {
+      0%   { transform: translate3d(-8vw, 0, 0) rotate(-5deg); }
+      20%  { transform: translate3d(22vw, -3vh, 0) rotate(4deg); }
+      40%  { transform: translate3d(48vw, 2vh, 0) rotate(-4deg); }
+      60%  { transform: translate3d(72vw, -2vh, 0) rotate(5deg); }
+      80%  { transform: translate3d(95vw, 2vh, 0) rotate(-3deg); }
+      100% { transform: translate3d(120vw, 0, 0) rotate(4deg); }
+    }
+    @keyframes bug-cross-rev {
+      0%   { transform: translate3d(120vw, 0, 0) rotate(4deg); }
+      20%  { transform: translate3d(95vw, -3vh, 0) rotate(-4deg); }
+      40%  { transform: translate3d(68vw, 2vh, 0) rotate(5deg); }
+      60%  { transform: translate3d(42vw, -2vh, 0) rotate(-5deg); }
+      80%  { transform: translate3d(15vw, 2vh, 0) rotate(3deg); }
+      100% { transform: translate3d(-8vw, 0, 0) rotate(-4deg); }
+    }
+    @keyframes bug-flutter {
+      0%   { transform: translate3d(-8vw, 4vh, 0); }
+      25%  { transform: translate3d(24vw, -7vh, 0); }
+      50%  { transform: translate3d(55vw, 6vh, 0); }
+      75%  { transform: translate3d(85vw, -5vh, 0); }
+      100% { transform: translate3d(120vw, 3vh, 0); }
+    }
+    @keyframes bug-flutter-rev {
+      0%   { transform: translate3d(120vw, 4vh, 0); }
+      25%  { transform: translate3d(88vw, -7vh, 0); }
+      50%  { transform: translate3d(55vw, 6vh, 0); }
+      75%  { transform: translate3d(24vw, -5vh, 0); }
+      100% { transform: translate3d(-8vw, 3vh, 0); }
+    }
+    @keyframes bug-crawl {
+      0%   { transform: translate3d(-6vw, 0, 0); }
+      25%  { transform: translate3d(25vw, -2px, 0) rotate(6deg); }
+      50%  { transform: translate3d(55vw, 0, 0) rotate(-6deg); }
+      75%  { transform: translate3d(85vw, -2px, 0) rotate(6deg); }
+      100% { transform: translate3d(122vw, 0, 0); }
+    }
+    @keyframes bug-crawl-rev {
+      0%   { transform: translate3d(122vw, 0, 0); }
+      25%  { transform: translate3d(88vw, -2px, 0) rotate(-6deg); }
+      50%  { transform: translate3d(55vw, 0, 0) rotate(6deg); }
+      75%  { transform: translate3d(24vw, -2px, 0) rotate(-6deg); }
+      100% { transform: translate3d(-6vw, 0, 0); }
+    }
+    .bug--bee        { top: 14%; animation-name: bug-cross; }
+    .bug--butterfly  { top: 28%; animation-name: bug-flutter; }
+    .bug--ladybug    { bottom: 12px; animation-name: bug-crawl; }
+    .bug--ant        { bottom: 4px;  animation-name: bug-crawl-rev; }
+    .bug--beetle     { bottom: 26px; animation-name: bug-crawl; }
+    .bug--caterpillar{ bottom: 6px;  animation-name: bug-crawl-rev; }
+    .bug--bee.bug--rev        { animation-name: bug-cross-rev; }
+    .bug--butterfly.bug--rev  { animation-name: bug-flutter-rev; }
+    .bug--ladybug.bug--rev    { animation-name: bug-crawl-rev; }
+    .bug--beetle.bug--rev     { animation-name: bug-crawl-rev; }
+    .bug--ant.bug--rev        { animation-name: bug-crawl; }
+    .bug--caterpillar.bug--rev{ animation-name: bug-crawl; }
+    .bug--butterfly .bug__icon { animation-duration: 0.32s; }
+    .bug--ant .bug__icon, .bug--caterpillar .bug__icon { animation-duration: 0.8s; }
+
+    #bugs-toggle[aria-pressed="true"] {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(99, 102, 241, 0.30);
+    }
+
+    /* ===== Interactive button effects ===== */
+    .btn-primary, .btn-outline, .btn-icon, .tab-btn, .sem-btn,
+    .back-btn, .mode-btn, .opt-btn, .session-head {
+      position: relative;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn-primary:active, .btn-outline:active, .btn-icon:active, .tab-btn:active,
+    .sem-btn:active, .back-btn:active, .mode-btn:active, .opt-btn:active {
+      transform: scale(0.94);
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(0);
+      animation: ripple-out 0.55s ease-out forwards;
+      pointer-events: none;
+    }
+    .opt-btn .ripple, .btn-icon .ripple, .tab-btn .ripple, .sem-btn .ripple,
+    .back-btn .ripple, .mode-btn .ripple, .session-head .ripple {
+      background: color-mix(in srgb, var(--primary) 45%, transparent);
+    }
+    @keyframes ripple-out {
+      to { transform: scale(4); opacity: 0; }
+    }
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -70%;
+      width: 45%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-20deg);
+      transition: left 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-primary:hover::before { left: 130%; }
+
     :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
     /* Toast */
@@ -689,11 +822,20 @@
     }
 
     @media print {
-      .navbar, .back-btn, .mode-switch, .tabs, .no-print { display: none !important; }
+      .navbar, .back-btn, .mode-switch, .tabs, .no-print, #bug-layer { display: none !important; }
       body { background: #fff; color: #000; background-image: none; }
       .panel, .card, .subject-header, .session-card { box-shadow: none; border: 1px solid #ccc; }
       .hero { background: #312e81 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       th { background: #4f46e5 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #bug-layer { display: none !important; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
   </style>
@@ -713,6 +855,7 @@
         <span id="overall-progress" aria-live="polite">0%</span>
       </div>
       <button class="btn-icon" id="theme-toggle" onclick="toggleTheme()" aria-pressed="false">🌙 الليلي</button>
+      <button class="btn-icon" id="bugs-toggle" onclick="toggleBugs()" aria-pressed="true" title="إظهار أو إخفاء الحشرات المتحركة">🐛 الحشرات</button>
     </div>
   </header>
 
@@ -769,6 +912,7 @@
   </main>
 
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <div id="bug-layer" aria-hidden="true"></div>
 
   <script>
     const PLATFORM_DATA = {
@@ -1505,7 +1649,77 @@
       showToast("تم تسجيل القسم كمكتمل وحفظ تقدمك!");
     }
 
+    /* ===== Decorative bugs ===== */
+    const BUG_TYPES = [
+      { icon: "🐝", cls: "bug--bee",         fly: true,  dur: [17, 27] },
+      { icon: "🦋", cls: "bug--butterfly",   fly: true,  dur: [22, 34] },
+      { icon: "🐞", cls: "bug--ladybug",     fly: false, dur: [34, 52] },
+      { icon: "🐜", cls: "bug--ant",         fly: false, dur: [26, 40] },
+      { icon: "🪲", cls: "bug--beetle",      fly: false, dur: [38, 55] },
+      { icon: "🐛", cls: "bug--caterpillar", fly: false, dur: [46, 65] }
+    ];
+
+    function spawnBugs() {
+      const layer = document.getElementById("bug-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+      BUG_TYPES.forEach(t => {
+        const el = document.createElement("span");
+        el.className = "bug " + t.cls + (Math.random() < 0.45 ? " bug--rev" : "");
+        const dur = t.dur[0] + Math.random() * (t.dur[1] - t.dur[0]);
+        el.style.setProperty("--dur", dur.toFixed(1) + "s");
+        el.style.setProperty("--delay", (-Math.random() * dur).toFixed(1) + "s");
+        el.style.fontSize = (17 + Math.random() * 14).toFixed(0) + "px";
+        el.style.opacity = (0.65 + Math.random() * 0.3).toFixed(2);
+        if (t.fly) el.style.top = (9 + Math.random() * 38).toFixed(1) + "%";
+        const icon = document.createElement("span");
+        icon.className = "bug__icon";
+        icon.textContent = t.icon;
+        el.appendChild(icon);
+        layer.appendChild(el);
+      });
+    }
+
+    function setBugsUI(on) {
+      const layer = document.getElementById("bug-layer");
+      const btn = document.getElementById("bugs-toggle");
+      if (layer) layer.classList.toggle("hidden", !on);
+      if (btn) btn.setAttribute("aria-pressed", String(on));
+    }
+
+    function toggleBugs() {
+      const layer = document.getElementById("bug-layer");
+      const on = !!layer && layer.classList.contains("hidden");
+      setBugsUI(on);
+      try { localStorage.setItem("hama_bugs", on ? "on" : "off"); } catch (e) { /* ignore */ }
+    }
+
+    function initBugs() {
+      let pref = "on";
+      try { pref = localStorage.getItem("hama_bugs") || "on"; } catch (e) { /* ignore */ }
+      spawnBugs();
+      setBugsUI(pref !== "off");
+    }
+
+    /* ===== Button ripple effect ===== */
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest(
+        ".btn-primary, .btn-outline, .btn-icon, .tab-btn, .sem-btn, .back-btn, .mode-btn, .opt-btn, .session-head"
+      );
+      if (!btn) return;
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = size + "px";
+      ripple.style.left = (e.clientX - rect.left - size / 2) + "px";
+      ripple.style.top = (e.clientY - rect.top - size / 2) + "px";
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 600);
+    });
+
     initTheme();
+    initBugs();
     updateProgressUI();
     renderHome();
   </script>

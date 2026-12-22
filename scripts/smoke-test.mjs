@@ -122,5 +122,28 @@ examTab.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 window.goHome();
 check(!window.eval("examTimer"), "exam timer cleared on goHome");
 
+// 16) Decorative bugs layer
+const bugLayer = document.getElementById("bug-layer");
+check(!!bugLayer, "bug layer exists");
+const bugs = bugLayer ? [...bugLayer.querySelectorAll(".bug")] : [];
+check(bugs.length === 6, `6 bugs spawned (got ${bugs.length})`);
+const bugTypes = new Set(bugs.map(b => (b.className.match(/bug--\w+/) || [""])[0]));
+check(bugTypes.size === 6, `6 distinct bug types (got ${[...bugTypes].join(", ")})`);
+check(bugs.every(b => b.querySelector(".bug__icon")), "each bug has an animated icon span");
+
+const bugBtn = document.getElementById("bugs-toggle");
+check(!!bugBtn && bugBtn.getAttribute("aria-pressed") === "true", "bugs toggle present and ON by default");
+bugBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+check(bugLayer.classList.contains("hidden"), "bugs toggle hides the layer");
+check(window.localStorage.getItem("hama_bugs") === "off", "bugs preference persisted");
+bugBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+check(!bugLayer.classList.contains("hidden"), "bugs toggle shows the layer again");
+check(bugBtn.getAttribute("aria-pressed") === "true", "aria-pressed restored after re-enabling");
+
+// 17) Button ripple interactivity
+const anyBtn = document.querySelector(".sem-btn");
+anyBtn.dispatchEvent(new window.MouseEvent("click", { bubbles: true, clientX: 30, clientY: 10 }));
+check(!!anyBtn.querySelector(".ripple"), "ripple effect added on button click");
+
 console.log(failures === 0 ? "\nSMOKE TEST: ALL PASSED" : `\nSMOKE TEST: ${failures} FAILURE(S)`);
 process.exit(failures === 0 ? 0 : 1);
