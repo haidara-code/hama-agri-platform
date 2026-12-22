@@ -1,0 +1,16 @@
+{
+  "name": "hama-agri-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "منصة تفاعلية لطلاب السنة الأولى — كلية الهندسة الزراعية، جامعة حماة",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-data.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:all": "node scripts/validate-data.mjs && node scripts/smoke-test.mjs"
+  },
+  "devDependencies": {
+    "jsdom": "^29.1.1"
+  }
+}

@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="منصة تفاعلية لطلاب السنة الأولى بكلية الهندسة الزراعية — جامعة حماة: شرح نظري وعملي، جداول مقارنة، سلايدات، دليل رسم مخبري، كويزات وامتحان محاكي بمؤقت." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="منصة كلية الهندسة الزراعية | جامعة حماة" />
+  <meta property="og:description" content="ادرس بذكاء: شرح نظري + عملي، كويزات وامتحان محاكي لمواد السنة الأولى." />
+  <meta property="og:url" content="https://haidara-code.github.io/hama-agri-platform/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
   <title>منصة كلية الهندسة الزراعية | جامعة حماة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -228,7 +235,8 @@
       border-top: 1px dashed var(--border);
     }
     .status-ready { color: var(--success); }
-    .status-pending { color: var(--accent); }
+    .status-pending { color: #8a6508; }
+    body.dark .status-pending { color: var(--accent); }
 
     /* Subject View */
     .hidden { display: none !important; }
@@ -506,6 +514,36 @@
     .draw-card h4 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--primary); }
     .draw-card p { font-size: 0.85rem; color: var(--muted); }
 
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 0.7rem 1.3rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+      z-index: 999;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .noscript-box {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      margin: 1.5rem auto;
+      max-width: 700px;
+      text-align: center;
+      font-weight: 700;
+    }
+
     @media print {
       .navbar, .back-btn, .mode-switch, .tabs, .no-print { display: none !important; }
       body { background: #fff; color: #000; }
@@ -525,11 +563,17 @@
     <div class="nav-actions">
       <div class="progress-pill">
         <span>التقدم العام:</span>
-        <span id="overall-progress">0%</span>
+        <span id="overall-progress" aria-live="polite">0%</span>
       </div>
-      <button class="btn-icon" id="theme-toggle" onclick="toggleTheme()">🌙 الليلي</button>
+      <button class="btn-icon" id="theme-toggle" onclick="toggleTheme()" aria-pressed="false">🌙 الليلي</button>
     </div>
   </header>
+
+  <noscript>
+    <div class="noscript-box">
+      ⚠️ هذه المنصة تحتاج إلى تفعيل JavaScript في المتصفح لعرض المواد والكويزات والامتحانات.
+    </div>
+  </noscript>
 
   <main class="container">
     <!-- Home View -->
@@ -539,7 +583,7 @@
         <p>منصة جامعية متكاملة ومقسمة إلى قسمين (نظري + عملي) لكل مادة، مع شرح منظم، جداول مقارنة، سلايدات تفاعلية، دليل رسم مخبري مبسط، كويزات، وامتحان محاكي بمؤقت.</p>
         <div class="hero-badges">
           <span class="badge">6 مواد للفصل الأول</span>
-          <span class="badge">علم النبات العملي (الجلسات 1–9 جاهزة)</span>
+          <span class="badge" id="badge-botany-sessions">علم النبات العملي (الجلسات 1–9 جاهزة)</span>
           <span class="badge">حفظ تلقائي للتقدم</span>
           <span class="badge">دعم الوضع الليلي</span>
         </div>
@@ -576,6 +620,8 @@
       <div id="tab-content" class="panel"></div>
     </section>
   </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <script>
     const PLATFORM_DATA = {
@@ -691,6 +737,36 @@
             { title: "ورقة الدفلة (الشاذة)", body: "ثغور غائرة محاطة بأهداب لتقليل النتح + نسيج عمادي في الجهتين العليا والسفلى." },
             { title: "أطوار الانقسام غير المباشر", body: "بيني (G1, S, G2) ← تمهيدي ← استوائي ← انفصالي ← نهائي (صفيحة خلوية)." }
           ],
+          summary: [
+            {
+              title: "المقارنة الذهبية السريعة (أحاديات vs ثنائيات الفلقة)",
+              headers: ["العضو / الصفة", "أحاديات الفلقة", "ثنائيات الفلقة"],
+              rows: [
+                ["<strong>الجذر</strong>", "حزم كثيرة، أوعية قليلة، مخ واضح، تغلظ كاسبار (U) مع خلايا عبور", "حزم قليلة، أوعية كثيرة، مخ مختزل، كامبيوم ونمو ثانوي"],
+                ["<strong>الساق</strong>", "حزم مبعثرة مغلقة بغمد، لا يوجد كامبيوم أو مخ واضح", "حزم منتظمة في حلقة ومفتوحة، وجود كامبيوم ونخاع"],
+                ["<strong>الورقة</strong>", "نسيج متوسط غير متمايز، خشب بشكل حرف Y مقلوب", "نسيج متوسط متمايز (عمادي + إسفنجي)، ثغور غالباً بالسفلية"]
+              ]
+            },
+            {
+              title: "الكواشف المخبرية المهمة",
+              headers: ["الكاشف / المادة", "الاستخدام", "النتيجة"],
+              rows: [
+                ["حمض كلور الماء (HCl)", "التمييز بين البلورات", "تذوب كربونات الكالسيوم ولا تذوب أوكزالات الكالسيوم"],
+                ["محلول اليود", "الكشف عن النشا والألورون", "توضيح حبيبات النشا (بطاطا) والألورون (خروع)"],
+                ["زيت الأرز", "مع العدسة الزيتية ×100", "وسط تحميل خاص لوضوح الرؤية عند التكبير العالي"]
+              ]
+            }
+          ],
+          calc: {
+            title: "🔬 حاسبة قوة التكبير الكلية للمجهر:",
+            op: "product",
+            resultLabel: "التكبير الكلي",
+            suffix: "×",
+            fields: [
+              { id: "ocular-sel", label: "العينية", value: "10", options: [ { value: "10", text: "×10" }, { value: "15", text: "×15" } ] },
+              { id: "obj-sel", label: "الشيئية", value: "40", options: [ { value: "20", text: "×20" }, { value: "40", text: "×40" }, { value: "60", text: "×60" }, { value: "100", text: "×100 (زيتية)" } ] }
+            ]
+          },
           drawings: [
             {
               title: "الثغر والخليتان الحارستان",
@@ -787,44 +863,136 @@
     let slideIndex = 0;
     let examTimer = null;
     let examSeconds = 300;
+    let examSubmitted = false;
 
+    /* ===== Helpers ===== */
+    function getModeData() {
+      const subj = PLATFORM_DATA[currentSubjectKey];
+      if (!subj) return null;
+      return subj[currentMode] || null;
+    }
+
+    function emptyNote(title, msg) {
+      return `
+        <div class="empty-state">
+          <div class="emoji">📭</div>
+          <h3>${title}</h3>
+          <p>${msg}</p>
+        </div>
+      `;
+    }
+
+    function normalizeAr(s) {
+      return String(s)
+        .toLowerCase()
+        .replace(/[\u064B-\u0652\u0670\u0640]/g, "")
+        .replace(/[أإآٱ]/g, "ا")
+        .replace(/ة/g, "ه")
+        .replace(/ى/g, "ي")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function stopExamTimer() {
+      if (examTimer) {
+        clearInterval(examTimer);
+        examTimer = null;
+      }
+    }
+
+    /* ===== State (corruption-safe) ===== */
+    function defaultState() {
+      return { version: 1, completed: [], examScores: {} };
+    }
     function getState() {
-      return JSON.parse(localStorage.getItem("hama_agri_state") || '{"completed":[],"examScores":{}}');
+      try {
+        const raw = localStorage.getItem("hama_agri_state");
+        if (!raw) return defaultState();
+        const st = JSON.parse(raw);
+        if (!st || typeof st !== "object" || !Array.isArray(st.completed) ||
+            typeof st.examScores !== "object" || st.examScores === null) {
+          return defaultState();
+        }
+        return { version: 1, completed: st.completed, examScores: st.examScores };
+      } catch (e) {
+        return defaultState();
+      }
     }
     function saveState(st) {
-      localStorage.setItem("hama_agri_state", JSON.stringify(st));
+      try {
+        localStorage.setItem("hama_agri_state", JSON.stringify(st));
+      } catch (e) {
+        /* storage unavailable (private mode/blocked): progress just won't persist */
+      }
       updateProgressUI();
+    }
+
+    function totalSections() {
+      return Object.values(PLATFORM_DATA).reduce(
+        (n, s) => n + (s.practicalReady ? 1 : 0) + (s.theoryReady ? 1 : 0), 0
+      );
     }
     function updateProgressUI() {
       const st = getState();
-      const totalItems = 12;
-      const done = Math.min(totalItems, st.completed.length);
-      document.getElementById("overall-progress").textContent = Math.round((done / totalItems) * 100) + "%";
+      const total = totalSections();
+      const done = Math.min(total, st.completed.length);
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("overall-progress").textContent = pct + "%";
+    }
+
+    function setThemeUI(isDark) {
+      document.getElementById("theme-toggle").textContent = isDark ? "☀️ النهاري" : "🌙 الليلي";
+      document.getElementById("theme-toggle").setAttribute("aria-pressed", String(isDark));
     }
 
     function toggleTheme() {
       document.body.classList.toggle("dark");
       const isDark = document.body.classList.contains("dark");
-      localStorage.setItem("hama_theme", isDark ? "dark" : "light");
-      document.getElementById("theme-toggle").textContent = isDark ? "☀️ النهاري" : "🌙 الليلي";
+      try { localStorage.setItem("hama_theme", isDark ? "dark" : "light"); } catch (e) { /* ignore */ }
+      setThemeUI(isDark);
     }
 
     function initTheme() {
-      if (localStorage.getItem("hama_theme") === "dark") {
-        document.body.classList.add("dark");
-        document.getElementById("theme-toggle").textContent = "☀️ النهاري";
-      }
+      let isDark = false;
+      try { isDark = localStorage.getItem("hama_theme") === "dark"; } catch (e) { /* ignore */ }
+      if (isDark) document.body.classList.add("dark");
+      setThemeUI(isDark);
     }
 
     function renderHome() {
       const grid = document.getElementById("subjects-grid");
       grid.innerHTML = "";
+
+      const botanySessions = (PLATFORM_DATA.botany && PLATFORM_DATA.botany.practical &&
+        PLATFORM_DATA.botany.practical.sessions && PLATFORM_DATA.botany.practical.sessions.length) || 0;
+      const badge = document.getElementById("badge-botany-sessions");
+      if (badge && botanySessions) {
+        badge.textContent = `علم النبات العملي (الجلسات 1–${botanySessions} جاهزة)`;
+      }
+
       Object.entries(PLATFORM_DATA).forEach(([key, subj]) => {
         const card = document.createElement("div");
         card.className = "card";
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+        card.setAttribute("aria-label", `فتح مادة ${subj.name}`);
         card.onclick = () => openSubject(key);
+        card.onkeydown = (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openSubject(key); }
+        };
+        const readyCount = subj.practical && subj.practical.sessions ? subj.practical.sessions.length : 0;
         const statusText = subj.practicalReady
-          ? `<span class="status-ready">● العملي جاهز (9 جلسات)</span>`
+          ? `<span class="status-ready">● العملي جاهز (${readyCount} جلسات)</span>`
           : `<span class="status-pending">○ بانتظار الملفات</span>`;
         card.innerHTML = `
           <div class="card-top">
@@ -851,12 +1019,13 @@
     }
 
     function goHome() {
-      if (examTimer) clearInterval(examTimer);
+      stopExamTimer();
       document.getElementById("subject-view").classList.add("hidden");
       document.getElementById("home-view").classList.remove("hidden");
     }
 
     function openSubject(key) {
+      stopExamTimer();
       currentSubjectKey = key;
       currentMode = PLATFORM_DATA[key].practicalReady ? "practical" : "theory";
       currentTab = "explain";
@@ -872,7 +1041,7 @@
     }
 
     function switchMode(mode) {
-      if (examTimer) clearInterval(examTimer);
+      stopExamTimer();
       currentMode = mode;
       currentTab = "explain";
       updateModeButtons();
@@ -902,7 +1071,7 @@
     }
 
     function selectTab(id) {
-      if (examTimer) clearInterval(examTimer);
+      stopExamTimer();
       currentTab = id;
       renderInnerTabs();
       renderTabContent();
@@ -914,46 +1083,45 @@
       const hasContent = currentMode === "practical" ? subj.practicalReady : subj.theoryReady;
 
       if (!hasContent) {
-        box.innerHTML = `
-          <div class="empty-state">
-            <div class="emoji">📂</div>
-            <h3>قسم ${currentMode === "practical" ? "العملي" : "النظري"} جاهز لاستقبال الملفات</h3>
-            <p>لم يتم رفع محاضرات هذا القسم لمادة <strong>${subj.name}</strong> بعد. بمجرد إضافة البيانات في <code>PLATFORM_DATA</code> ستظهر هنا مباشرة.</p>
-          </div>
-        `;
+        box.innerHTML = emptyNote(
+          `قسم ${currentMode === "practical" ? "العملي" : "النظري"} قيد التجهيز`,
+          `لم تُضاف محتويات هذا القسم لمادة <strong>${subj.name}</strong> بعد — عُد لاحقاً ريثما تُرفع المحاضرات.`
+        );
         return;
       }
 
-      const data = subj.practical;
+      const data = subj[currentMode] || {};
 
       if (currentTab === "explain") {
-        box.innerHTML = `
+        const sessions = data.sessions || [];
+        const calc = data.calc || null;
+        let calcHtml = "";
+        if (calc) {
+          const vals = calc.fields.map(f => Number(f.value));
+          const r = calc.op === "sum" ? vals.reduce((a, b) => a + b, 0) : vals.reduce((a, b) => a * b, 1);
+          calcHtml = `
           <div class="calc-box">
-            <strong>🔬 حاسبة قوة التكبير الكلية للمجهر:</strong>
-            <label>العينية:
-              <select id="ocular-sel" onchange="calcMag()">
-                <option value="10" selected>×10</option>
-                <option value="15">×15</option>
-              </select>
-            </label>
-            <label>الشيئية:
-              <select id="obj-sel" onchange="calcMag()">
-                <option value="20">×20</option>
-                <option value="40" selected>×40</option>
-                <option value="60">×60</option>
-                <option value="100">×100 (زيتية)</option>
-              </select>
-            </label>
-            <span class="calc-result" id="mag-res">التكبير الكلي: 400×</span>
-          </div>
+            <strong>${calc.title}</strong>
+            ${calc.fields.map(f => `
+              <label>${f.label}:
+                <select id="${f.id}" onchange="calcMag()">
+                  ${f.options.map(o => `<option value="${o.value}" ${o.value === f.value ? "selected" : ""}>${o.text}</option>`).join("")}
+                </select>
+              </label>
+            `).join("")}
+            <span class="calc-result" id="mag-res">${calc.resultLabel}: ${r}${calc.suffix || ""}</span>
+          </div>`;
+        }
+        box.innerHTML = `
+          ${calcHtml}
           <div class="toolbar">
             <input class="search-input" type="text" placeholder="ابحث داخل الجلسات العملية (مثل: الدفلة، كاسبار، المجهر)..." oninput="filterSessions(this.value)" />
-            <button class="btn-primary no-print" onclick="markCompleted('${currentSubjectKey}_practical')">✓ تحديد العملي كمكتمل</button>
+            <button class="btn-primary no-print" onclick="markCompleted('${currentSubjectKey}_${currentMode}')">✓ تحديد القسم كمكتمل</button>
           </div>
           <div id="sessions-list">
-            ${data.sessions.map((s, idx) => `
-              <div class="session-card" data-search="${(s.title + ' ' + s.summary + ' ' + s.points.join(' ')).toLowerCase()}">
-                <div class="session-head" onclick="this.nextElementSibling.classList.toggle('hidden')">
+            ${sessions.length ? sessions.map((s, idx) => `
+              <div class="session-card" data-search="${normalizeAr(s.title + " " + s.summary + " " + s.points.join(" ")).replace(/"/g, "&quot;")}">
+                <div class="session-head">
                   <span>${s.title}</span>
                   <span>▼</span>
                 </div>
@@ -962,48 +1130,39 @@
                   <ul>${s.points.map(p => `<li>${p}</li>`).join("")}</ul>
                 </div>
               </div>
-            `).join("")}
+            `).join("") : emptyNote("لا جلسات بعد", "لم تُضف جلسات عملية لهذا القسم بعد.")}
           </div>
         `;
+        hookSessionHeads();
       } else if (currentTab === "summary") {
-        box.innerHTML = `
+        const summaries = data.summary || [];
+        box.innerHTML = summaries.length ? `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3>المقارنة الذهبية السريعة (أحاديات vs ثنائيات الفلقة)</h3>
+            <h3>التلخيص السريع</h3>
             <button class="btn-primary no-print" onclick="window.print()">🖨️ طباعة التلخيص</button>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>العضو / الصفة</th><th>أحاديات الفلقة</th><th>ثنائيات الفلقة</th></tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>الجذر</strong></td><td>حزم كثيرة، أوعية قليلة، مخ واضح، تغلظ كاسبار (U) مع خلايا عبور</td><td>حزم قليلة، أوعية كثيرة، مخ مختزل، كامبيوم ونمو ثانوي</td></tr>
-                <tr><td><strong>الساق</strong></td><td>حزم مبعثرة مغلقة بغمد، لا يوجد كامبيوم أو مخ واضح</td><td>حزم منتظمة في حلقة ومفتوحة، وجود كامبيوم ونخاع</td></tr>
-                <tr><td><strong>الورقة</strong></td><td>نسيج متوسط غير متمايز، خشب بشكل حرف Y مقلوب</td><td>نسيج متوسط متمايز (عمادي + إسفنجي)، ثغور غالباً بالسفلية</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <h3 style="margin-top:1.5rem; margin-bottom:0.6rem;">الكواشف المخبرية المهمة</h3>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>الكاشف / المادة</th><th>الاستخدام</th><th>النتيجة</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>حمض كلور الماء (HCl)</td><td>التمييز بين البلورات</td><td>تذوب كربونات الكالسيوم ولا تذوب أوكزالات الكالسيوم</td></tr>
-                <tr><td>محلول اليود</td><td>الكشف عن النشا والألورون</td><td>توضيح حبيبات النشا (بطاطا) والألورون (خروع)</td></tr>
-                <tr><td>زيت الأرز</td><td>مع العدسة الزيتية ×100</td><td>وسط تحميل خاص لوضوح الرؤية عند التكبير العالي</td></tr>
-              </tbody>
-            </table>
-          </div>
-        `;
+          ${summaries.map((t, i) => `
+            <h3 style="margin-top:${i === 0 ? "0.5rem" : "1.5rem"}; margin-bottom:0.6rem;">${t.title}</h3>
+            <div class="table-wrap">
+              <table>
+                <thead><tr>${t.headers.map(h => `<th>${h}</th>`).join("")}</tr></thead>
+                <tbody>${t.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+              </table>
+            </div>
+          `).join("")}
+        ` : emptyNote("لا يوجد تلخيص بعد", "لم يُضف تلخيص لهذا القسم بعد.");
       } else if (currentTab === "slides") {
-        renderSlide();
+        if (data.slides && data.slides.length) {
+          renderSlide();
+        } else {
+          box.innerHTML = emptyNote("لا سلايدات بعد", "لم تُضف سلايدات لهذا القسم بعد.");
+        }
       } else if (currentTab === "drawing") {
-        box.innerHTML = `
+        const drawings = data.drawings || [];
+        box.innerHTML = drawings.length ? `
           <h3 style="margin-bottom:1rem;">دليل الرسم المخبري المبسط (خطوة بخطوة)</h3>
           <div class="draw-grid">
-            ${data.drawings.map(d => `
+            ${drawings.map(d => `
               <div class="draw-card">
                 ${d.svg}
                 <h4>${d.title}</h4>
@@ -1011,11 +1170,12 @@
               </div>
             `).join("")}
           </div>
-        `;
+        ` : emptyNote("لا يوجد دليل رسم بعد", "لم يُضف دليل الرسم لهذا القسم بعد.");
       } else if (currentTab === "quiz") {
-        box.innerHTML = `
+        const quizzes = data.quizzes || [];
+        box.innerHTML = quizzes.length ? `
           <h3 style="margin-bottom:1rem;">كويز تفاعلي سريع (تصحيح فوري مع التفسير)</h3>
-          ${data.quizzes.map((q, qi) => `
+          ${quizzes.map((q, qi) => `
             <div class="quiz-item">
               <div class="quiz-q">${qi + 1}. ${q.q}</div>
               <div class="quiz-opts">
@@ -1026,29 +1186,36 @@
               <div id="exp-${qi}" class="explain hidden">${q.exp}</div>
             </div>
           `).join("")}
-        `;
+        ` : emptyNote("لا يوجد كويز بعد", "لم يُضف كويز لهذا القسم بعد.");
       } else if (currentTab === "exam") {
+        const examQuestions = data.exam || [];
+        if (!examQuestions.length) {
+          box.innerHTML = emptyNote("لا يوجد امتحان بعد", "لم يُضف امتحان محاكي لهذا القسم بعد.");
+          return;
+        }
         examSeconds = 300;
+        examSubmitted = false;
+        const examTitle = currentMode === "practical" ? "امتحان عملي محاكي" : "امتحان نظري محاكي";
         box.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-            <h3>امتحان عملي محاكي (5 أسئلة)</h3>
+            <h3>${examTitle} (${examQuestions.length} أسئلة)</h3>
             <strong id="exam-timer" style="color:var(--primary); font-size:1.1rem;">05:00</strong>
           </div>
           <form id="exam-form">
-            ${data.exam.map((q, qi) => `
+            ${examQuestions.map((q, qi) => `
               <div class="quiz-item">
                 <div class="quiz-q">${qi + 1}. ${q.q}</div>
                 <div class="quiz-opts">
                   ${q.opts.map((opt, oi) => `
                     <label style="display:flex; gap:0.5rem; align-items:center; cursor:pointer; padding:0.35rem 0;">
-                      <input type="radio" name="eq${qi}" value="${oi}" />
+                      <input type="radio" name="eq${qi}" value="${oi}" ${oi === 0 ? "required" : ""} />
                       <span>${opt}</span>
                     </label>
                   `).join("")}
                 </div>
               </div>
             `).join("")}
-            <button type="button" class="btn-primary" onclick="submitExam()">إنهاء وحساب الدرجة</button>
+            <button type="button" id="exam-submit" class="btn-primary" onclick="submitExam()">إنهاء وحساب الدرجة</button>
           </form>
           <div id="exam-result" style="margin-top:1rem; font-weight:800;"></div>
         `;
@@ -1059,28 +1226,57 @@
           const el = document.getElementById("exam-timer");
           if (el) el.textContent = `${m}:${s}`;
           if (examSeconds <= 0) {
-            clearInterval(examTimer);
-            submitExam();
+            stopExamTimer();
+            submitExam(true);
           }
         }, 1000);
       }
     }
 
     function calcMag() {
-      const oc = Number(document.getElementById("ocular-sel").value);
-      const ob = Number(document.getElementById("obj-sel").value);
-      document.getElementById("mag-res").textContent = `التكبير الكلي: ${oc * ob}×`;
+      const data = getModeData();
+      if (!data || !data.calc) return;
+      const calc = data.calc;
+      const vals = calc.fields.map(f => Number(document.getElementById(f.id).value));
+      const r = calc.op === "sum" ? vals.reduce((a, b) => a + b, 0) : vals.reduce((a, b) => a * b, 1);
+      const el = document.getElementById("mag-res");
+      if (el) el.textContent = `${calc.resultLabel}: ${r}${calc.suffix || ""}`;
     }
 
     function filterSessions(val) {
-      const q = val.trim().toLowerCase();
+      const q = normalizeAr(val);
       document.querySelectorAll(".session-card").forEach(c => {
         c.classList.toggle("hidden", !c.dataset.search.includes(q));
       });
     }
 
+    function hookSessionHeads() {
+      document.querySelectorAll(".session-head").forEach(head => {
+        head.setAttribute("role", "button");
+        head.setAttribute("tabindex", "0");
+        const body = head.nextElementSibling;
+        head.setAttribute("aria-expanded", body && !body.classList.contains("hidden") ? "true" : "false");
+        const toggle = () => {
+          const b = head.nextElementSibling;
+          if (!b) return;
+          b.classList.toggle("hidden");
+          head.setAttribute("aria-expanded", b.classList.contains("hidden") ? "false" : "true");
+        };
+        head.addEventListener("click", toggle);
+        head.addEventListener("keydown", e => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+        });
+      });
+    }
+
     function renderSlide() {
-      const slides = PLATFORM_DATA[currentSubjectKey].practical.slides;
+      const data = getModeData();
+      const slides = (data && data.slides) || [];
+      if (!slides.length) {
+        document.getElementById("tab-content").innerHTML = emptyNote("لا سلايدات بعد", "لم تُضف سلايدات لهذا القسم بعد.");
+        return;
+      }
+      slideIndex = ((slideIndex % slides.length) + slides.length) % slides.length;
       const s = slides[slideIndex];
       document.getElementById("tab-content").innerHTML = `
         <div class="slide-box">
@@ -1096,13 +1292,17 @@
     }
 
     function moveSlide(delta) {
-      const slides = PLATFORM_DATA[currentSubjectKey].practical.slides;
+      const data = getModeData();
+      const slides = (data && data.slides) || [];
+      if (!slides.length) return;
       slideIndex = (slideIndex + delta + slides.length) % slides.length;
       renderSlide();
     }
 
     function checkQuiz(btn, qi, oi) {
-      const q = PLATFORM_DATA[currentSubjectKey].practical.quizzes[qi];
+      const data = getModeData();
+      const q = data && data.quizzes && data.quizzes[qi];
+      if (!q) return;
       const siblings = btn.parentElement.querySelectorAll(".opt-btn");
       siblings.forEach(b => b.disabled = true);
       if (oi === q.ans) {
@@ -1114,21 +1314,39 @@
       document.getElementById(`exp-${qi}`).classList.remove("hidden");
     }
 
-    function submitExam() {
-      if (examTimer) clearInterval(examTimer);
-      const exam = PLATFORM_DATA[currentSubjectKey].practical.exam;
+    function submitExam(auto) {
+      const data = getModeData();
+      const exam = (data && data.exam) || [];
+      if (!exam.length || examSubmitted) return;
+
+      const picks = exam.map((q, qi) => document.querySelector(`input[name="eq${qi}"]:checked`));
+      const firstUnanswered = picks.findIndex(p => !p);
+      if (!auto && firstUnanswered !== -1) {
+        showToast(`أجب عن السؤال ${firstUnanswered + 1} أولاً قبل إنهاء الامتحان.`);
+        return;
+      }
+
+      examSubmitted = true;
+      stopExamTimer();
+
       let score = 0;
-      exam.forEach((q, qi) => {
-        const picked = document.querySelector(`input[name="eq${qi}"]:checked`);
-        if (picked && Number(picked.value) === q.ans) score++;
+      picks.forEach((picked, qi) => {
+        if (picked && Number(picked.value) === exam[qi].ans) score++;
       });
+
+      const id = `${currentSubjectKey}_${currentMode}`;
       const st = getState();
-      st.examScores[`${currentSubjectKey}_practical`] = `${score}/${exam.length}`;
-      if (!st.completed.includes(`${currentSubjectKey}_practical`)) {
-        st.completed.push(`${currentSubjectKey}_practical`);
+      st.examScores[id] = `${score}/${exam.length}`;
+      if (!st.completed.includes(id)) {
+        st.completed.push(id);
       }
       saveState(st);
-      document.getElementById("exam-result").textContent = `نتيجتك: ${score} من ${exam.length} — تم حفظ التقدم تلقائياً!`;
+
+      document.querySelectorAll("#exam-form input[type=radio]").forEach(r => { r.disabled = true; });
+      const btn = document.getElementById("exam-submit");
+      if (btn) btn.disabled = true;
+      const res = document.getElementById("exam-result");
+      if (res) res.textContent = `نتيجتك: ${score} من ${exam.length} — تم حفظ التقدم تلقائياً!`;
     }
 
     function markCompleted(id) {
@@ -1137,7 +1355,7 @@
         st.completed.push(id);
         saveState(st);
       }
-      alert("تم تسجيل القسم كمكتمل وحفظ تقدمك!");
+      showToast("تم تسجيل القسم كمكتمل وحفظ تقدمك!");
     }
 
     initTheme();
